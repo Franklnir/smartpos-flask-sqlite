@@ -150,6 +150,8 @@ python app.py
 
 Buka `http://127.0.0.1:5000`. Secret key development dapat diganti lewat environment variable `SMARTPOS_SECRET_KEY`.
 
+Catatan: `python init_db.py` **disarankan** dijalankan sekali untuk menyiapkan database dan data contoh. Namun bila terlewat, `python app.py` tetap berjalan: skema dibuat otomatis dan data contoh (5 kategori, 15 produk) diisi saat database masih kosong.
+
 ## Cara menguji
 
 Pengujian otomatis (database sementara, tidak mengubah data asli):
