@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+database/*.db
+backups/*
+exports/*
+.env
+.DS_Store
+__MACOSX/
+Thumbs.db

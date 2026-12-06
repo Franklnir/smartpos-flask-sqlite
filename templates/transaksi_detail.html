@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3 no-print">
+  <h2>Detail Transaksi</h2>
+  <button class="btn btn-outline-secondary" onclick="window.print()"><i class="bi bi-printer"></i> Cetak Struk</button>
+</div>
+<div class="card receipt">
+  <div class="card-body">
+    <div class="text-center mb-3">
+      <h5 class="mb-1">{{ setting.nama_toko }}</h5>
+      {% if setting.alamat %}<div class="text-muted small">{{ setting.alamat }}</div>{% endif %}
+      {% if setting.telepon %}<div class="text-muted small">Telp. {{ setting.telepon }}</div>{% endif %}
+    </div>
+    <hr>
+    <div class="row mb-3">
+      <div class="col"><b>{{ transaction.kode_transaksi }}</b><br><small>{{ transaction.tanggal_transaksi }}</small></div>
+      <div class="col text-end small text-muted">Kasir</div>
+    </div>
+    <table class="table">
+      <thead><tr><th>Produk</th><th>Harga</th><th>Jumlah</th><th class="text-end">Subtotal</th></tr></thead>
+      <tbody>
+        {% for d in details %}
+        <tr>
+          <td>{{ d.nama_produk }}<small class="d-block text-muted">{{ d.kode_produk }}</small></td>
+          <td>{{ d.harga_satuan|rupiah }}</td>
+          <td>{{ d.jumlah }}</td>
+          <td class="text-end">{{ d.subtotal|rupiah }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="text-end">
+      <p class="mb-0">Subtotal: {{ (transaction.total_harga + transaction.diskon)|rupiah }}</p>
+      {% if transaction.diskon %}
+      <p class="mb-0 text-danger">Diskon: -{{ transaction.diskon|rupiah }}</p>
+      {% endif %}
+      <p>Total: <b>{{ transaction.total_harga|rupiah }}</b><br>
+        Bayar: {{ transaction.jumlah_bayar|rupiah }}<br>
+        Kembalian: {{ transaction.kembalian|rupiah }}
+      </p>
+    </div>
+    <hr>
+    <p class="text-center small text-muted mb-0">{{ setting.catatan_struk }}</p>
+  </div>
+</div>
+{% endblock %}

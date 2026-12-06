@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="mb-0">Laporan Penjualan</h2>
+    <p class="text-muted mb-0">Lima produk terlaris dan ringkasan pendapatan per tanggal.</p>
+  </div>
+  <a class="btn btn-outline-primary" href="{{ url_for('transaksi') }}"><i class="bi bi-receipt"></i> Riwayat Transaksi</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card stat"><small>Total Transaksi</small><h3>{{ summary.total_transaksi }}</h3></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat"><small>Total Pendapatan</small><h3>{{ summary.total_pendapatan|rupiah }}</h3></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card stat"><small>Total Diskon</small><h3>{{ summary.total_diskon|rupiah }}</h3></div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">Lima Produk Terlaris</div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead><tr><th>#</th><th>Produk</th><th class="text-end">Terjual</th><th class="text-end">Pendapatan</th></tr></thead>
+          <tbody>
+            {% for p in top_products %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{ p.nama_produk }}</td>
+              <td class="text-end">{{ p.total_terjual }}</td>
+              <td class="text-end">{{ p.total_pendapatan|rupiah }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-4">Belum ada penjualan.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card h-100">
+      <div class="card-header">Pendapatan per Tanggal</div>
+      <div class="card-body">
+        {% for row in daily %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1">
+            <span>{{ row.tanggal }}</span>
+            <span><b>{{ row.pendapatan|rupiah }}</b> · {{ row.jumlah_transaksi }} transaksi</span>
+          </div>
+          <div class="progress" style="height: 10px;">
+            <div class="progress-bar" role="progressbar" style="width: {{ (row.pendapatan / max_revenue * 100)|round(1) }}%;" aria-valuenow="{{ row.pendapatan }}" aria-valuemin="0" aria-valuemax="{{ max_revenue }}"></div>
+          </div>
+        </div>
+        {% else %}
+        <p class="text-muted mb-0">Belum ada data pendapatan.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

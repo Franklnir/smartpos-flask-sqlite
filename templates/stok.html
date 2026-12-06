@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="mb-0">Stok Masuk &amp; Keluar</h2>
+    <p class="text-muted mb-0">Setiap perubahan stok tercatat lengkap dengan stok akhirnya.</p>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6">
+    <div class="card stat"><small>Total Stok Masuk (sesuai filter)</small><h3 class="text-success">{{ ringkasan.total_masuk }}</h3></div>
+  </div>
+  <div class="col-md-6">
+    <div class="card stat" style="border-left-color:#dc3545"><small>Total Stok Keluar (sesuai filter)</small><h3 class="text-danger">{{ ringkasan.total_keluar }}</h3></div>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-header">Catat Mutasi Stok</div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('stok_tambah') }}" class="row g-2">
+      <div class="col-md-4">
+        <label class="form-label" for="produk_id">Produk</label>
+        <select id="produk_id" name="produk_id" class="form-select" required>
+          <option value="">Pilih produk</option>
+          {% for p in products %}<option value="{{ p.id }}">{{ p.kode_produk }} — {{ p.nama_produk }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="tipe">Tipe</label>
+        <select id="tipe" name="tipe" class="form-select">
+          <option value="masuk">Masuk</option>
+          <option value="keluar">Keluar</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="jumlah">Jumlah</label>
+        <input id="jumlah" name="jumlah" type="number" min="1" value="1" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label" for="keterangan">Keterangan</label>
+        <input id="keterangan" name="keterangan" class="form-control" placeholder="Contoh: Restok supplier">
+      </div>
+      <div class="col-md-1 d-flex align-items-end">
+        <button class="btn btn-primary w-100">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <form class="row g-2">
+      <div class="col-md-3">
+        <select name="produk" class="form-select">
+          <option value="">Semua produk</option>
+          {% for p in products %}<option value="{{ p.id }}" {% if selected_product == p.id|string %}selected{% endif %}>{{ p.nama_produk }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select name="tipe" class="form-select">
+          <option value="">Semua tipe</option>
+          <option value="masuk" {% if selected_tipe == 'masuk' %}selected{% endif %}>Masuk</option>
+          <option value="keluar" {% if selected_tipe == 'keluar' %}selected{% endif %}>Keluar</option>
+        </select>
+      </div>
+      <div class="col-md-3"><input type="date" name="mulai" value="{{ start }}" class="form-control"></div>
+      <div class="col-md-3"><input type="date" name="sampai" value="{{ end }}" class="form-control"></div>
+      <div class="col-md-1"><button class="btn btn-outline-primary w-100">Filter</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead><tr><th>Tanggal</th><th>Produk</th><th>Tipe</th><th class="text-end">Jumlah</th><th class="text-end">Stok Akhir</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        {% for m in mutations %}
+        <tr>
+          <td>{{ m.tanggal }}</td>
+          <td>{{ m.nama_produk }}<small class="d-block text-muted">{{ m.kode_produk }}</small></td>
+          <td><span class="badge bg-{{ 'success' if m.tipe=='masuk' else 'danger' }}">{{ m.tipe }}</span></td>
+          <td class="text-end">{{ '+' if m.tipe=='masuk' else '−' }}{{ m.jumlah }}</td>
+          <td class="text-end">{{ m.stok_akhir }}</td>
+          <td>{{ m.keterangan }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">Belum ada mutasi stok yang sesuai filter.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% include '_pagination.html' %}
+{% endblock %}

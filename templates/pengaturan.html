@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-1">Pengaturan Toko</h2>
+<p class="text-muted">Data ini tampil pada struk dan halaman cetak laporan.</p>
+
+<div class="card col-lg-7">
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label" for="nama_toko">Nama Toko</label>
+        <input id="nama_toko" name="nama_toko" class="form-control" required value="{{ setting.nama_toko }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="alamat">Alamat</label>
+        <textarea id="alamat" name="alamat" class="form-control" rows="2">{{ setting.alamat }}</textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="telepon">Telepon</label>
+        <input id="telepon" name="telepon" class="form-control" value="{{ setting.telepon }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="catatan_struk">Catatan pada Struk</label>
+        <input id="catatan_struk" name="catatan_struk" class="form-control" value="{{ setting.catatan_struk }}">
+      </div>
+      <button class="btn btn-primary">Simpan Pengaturan</button>
+      <a class="btn btn-light" href="{{ url_for('laporan_cetak') }}" target="_blank">Pratinjau Cetak Laporan</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

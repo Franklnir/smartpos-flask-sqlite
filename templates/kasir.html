@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Kasir</h2>
+<form method="post" action="{{ url_for('checkout') }}" id="checkout-form">
+  <input type="hidden" name="items" id="cart-data">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span>Pilih Produk</span>
+          <input id="product-search" class="form-control form-control-sm w-auto" placeholder="Scan / cari lalu Enter" autocomplete="off">
+        </div>
+        <div class="card-body">
+          <div class="row g-2">
+            {% for p in products %}
+            <div class="col-md-6">
+              <button type="button" class="product-choice btn btn-light border text-start w-100" data-id="{{ p.id }}" data-code="{{ p.kode_produk }}" data-name="{{ p.nama_produk }}" data-price="{{ p.harga }}" data-stock="{{ p.stok }}">
+                <b>{{ p.nama_produk }}</b>
+                <small class="d-block text-muted">{{ p.kode_produk }} · {{ p.harga|rupiah }} · stok {{ p.stok }}</small>
+              </button>
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">Belum ada produk dengan stok tersedia.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-header">Keranjang</div>
+        <div class="card-body">
+          <div id="cart-items"><p class="text-muted">Belum ada produk.</p></div>
+          <hr>
+          <div class="d-flex justify-content-between"><span>Subtotal</span><span id="cart-subtotal">Rp0</span></div>
+          <div class="d-flex justify-content-between text-danger"><span>Diskon</span><span id="cart-discount">-Rp0</span></div>
+          <div class="d-flex justify-content-between fw-bold"><span>Total</span><span id="cart-total">Rp0</span></div>
+          <label class="form-label mt-3" for="discount">Diskon (Rupiah)</label>
+          <input type="number" min="0" step="1" name="diskon" id="discount" class="form-control" value="0">
+          <small id="discount-hint" class="text-muted d-block mb-2">Diskon maksimal Rp0</small>
+          <label class="form-label mt-3" for="payment">Jumlah Bayar</label>
+          <input type="number" min="0" name="jumlah_bayar" id="payment" class="form-control" required>
+          <button class="btn btn-primary w-100 mt-3">Simpan Transaksi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}
