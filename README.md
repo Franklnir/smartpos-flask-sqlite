@@ -180,7 +180,7 @@ Pengujian manual di browser:
 - Backup berhasil dibuat, diunduh, dan dibuka sebagai database SQLite.
 - Nama toko dari pengaturan tampil pada struk dan halaman cetak laporan.
 
-Contoh artefak pengujian tersedia di `tests/contoh_export.xlsx` dan folder `backups/`.
+Contoh artefak pengujian yang ikut di repositori: `tests/contoh_export.xlsx`. File database dan backup sengaja tidak dikomit (lihat `.gitignore`); buat sendiri lewat `python init_db.py` dan menu **Backup Database**.
 
 Screenshot aplikasi tersedia di folder `screenshots/`:
 
